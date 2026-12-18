@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.4
+    env_file: .env
+    volumes:
+      - db_data:/var/lib/mysql
+    networks: [wpnet]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      retries: 10
+      start_period: 30s
+
+  wordpress:
+    build: .
+    env_file: .env
+    ports:
+      - "3000:80"
+    volumes:
+      - wp_data:/var/www/html
+    networks: [wpnet]
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      db:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"
+    networks: [wpnet]
+    restart: unless-stopped
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  wpnet:
