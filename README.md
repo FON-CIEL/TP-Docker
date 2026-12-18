@@ -6,7 +6,6 @@ Déploiement d'un WordPress connecté à MySQL avec Docker, en trois niveaux : e
 - **Auteur** : Guilhem Font
 - **Date** : 18/12/2026
 
-> Les mots de passe utilisés ici sont des mots de passe de test, sans aucune valeur.
 
 ## Sommaire
 
